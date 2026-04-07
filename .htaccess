@@ -1,0 +1,25 @@
+# ============================================================
+# estoque/.htaccess
+# ============================================================
+
+Options -Indexes
+DirectoryIndex index.php
+
+# Proteção de arquivos sensíveis
+<FilesMatch "\.(sql|log|env|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Bloquear acesso direto a pastas internas
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquear acesso direto a config/, models/, controllers/
+    RewriteRule ^(config|models|controllers)/ - [F,L]
+
+    # Opcional: redirecionar raiz para index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^$ index.php [L]
+</IfModule>
